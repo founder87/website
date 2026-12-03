@@ -9,7 +9,7 @@ const { project, heading: Heading = "h2" } = Astro.props;
     <div class="project-card__type">
       <ProjectArtwork slug={project.slug} tone={project.tone} />
       <div class="project-card__hud-top">
-        <span class="project-card__edition">Codename</span>
+        <span class="project-card__edition">{project.workingTitle ? "Codename" : "Initial release"}</span>
         <span class="project-card__note">{project.status}</span>
       </div>
       <Heading class="project-card__display">{project.title}</Heading>

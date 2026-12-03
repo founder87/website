@@ -14,21 +14,24 @@ const upcoming = projects.slice(1);
 
   <section class="container section-bottom" aria-labelledby="flagship-title">
     <article class="project-card flagship-spotlight" data-tone={flagship.tone}>
-      <a class="flagship-spotlight__visual" href="/projects/byzantium/" aria-label="Explore Byzantium">
+      <a class="flagship-spotlight__visual" href={`/projects/${flagship.slug}/`} aria-label={`Explore ${flagship.title}`}>
         <ProjectArtwork slug={flagship.slug} tone={flagship.tone} />
         <div class="flagship-stage__horizon" aria-hidden="true"></div>
         <div class="project-card__hud-top" aria-hidden="true">
           <span class="project-card__edition">Initial release</span>
-          <span class="project-card__note">In development</span>
+          <span class="project-card__note">{flagship.status}</span>
         </div>
-        <span class="flagship-spotlight__title" aria-hidden="true">Byzantium</span>
+        <span class="flagship-spotlight__title" aria-hidden="true">{flagship.title}</span>
       </a>
       <div class="flagship-spotlight__copy">
-        <p class="eyebrow">Initial Release · Circa 1000 AD</p>
-        <h2 id="flagship-title">For Byzantium</h2>
+        <p class="eyebrow">Initial Release · Hex-Fortress Tower Defense</p>
+        <h2 id="flagship-title">{flagship.title}</h2>
         <p class="body-copy">{flagship.summary}</p>
+        {flagship.platforms?.length && (
+          <p class="flagship-spotlight__platforms">{flagship.platforms.join(" · ")}</p>
+        )}
         <div class="actions">
-          <a class="button button--gold" href="/projects/byzantium/" data-track="spotlight_byzantium">Explore Byzantium</a>
+          <a class="button button--gold" href={`/projects/${flagship.slug}/`} data-track="spotlight_the_grid">Explore {flagship.title}</a>
         </div>
       </div>
     </article>

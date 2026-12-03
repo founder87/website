@@ -7,7 +7,7 @@ test("all project pages work and no runtime/CSP errors occur", async ({ page }) 
   await page.goto("/");
   await expect(page.locator(".project-card")).toHaveCount(4);
   await expect(page.locator(".project-grid--upcoming .project-card a")).toHaveCount(0);
-  for (const [slug, title] of [["byzantium", "Byzantium"]]) {
+  for (const [slug, title] of [["the-grid", "The Grid"]]) {
     await page.goto("/projects/" + slug + "/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(title);
     await expect(page.getByRole("link", { name: "Home", exact: false }).first()).toBeVisible();
@@ -18,7 +18,7 @@ test("all project pages work and no runtime/CSP errors occur", async ({ page }) 
 test("pages do not overflow at narrow, tablet, and desktop widths", async ({ page }) => {
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/", "/projects/byzantium/", "/contact/", "/privacy/", "/terms/", "/support/"]) {
+    for (const path of ["/", "/projects/the-grid/", "/contact/", "/privacy/", "/terms/", "/support/"]) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), path + " at " + width).toBe(true);
     }
@@ -38,8 +38,8 @@ test("mobile menu supports keyboard, escape, and navigation", async ({ page }) =
   await expect(nav).toBeHidden();
   await expect(toggle).toBeFocused();
   await toggle.click();
-  await nav.getByRole("link", { name: "Byzantium" }).click();
-  await expect(page).toHaveURL(/\/projects\/byzantium\/$/);
+  await nav.getByRole("link", { name: "The Grid" }).click();
+  await expect(page).toHaveURL(/\/projects\/the-grid\/$/);
 });
 
 test("skip link reaches the main content", async ({ page }) => {
@@ -50,11 +50,11 @@ test("skip link reaches the main content", async ({ page }) => {
   await expect(page.locator("main")).toBeFocused();
 });
 
-test("contact page links directly to studio email, player support, and Byzantium", async ({ page }) => {
+test("contact page links directly to studio email, player support, and The Grid", async ({ page }) => {
   await page.goto("/contact/");
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Player Support/ })).toHaveAttribute("href", "/support/");
-  await expect(page.getByRole("link", { name: /Explore Byzantium/ })).toHaveAttribute("href", "/projects/byzantium/");
+  await expect(page.getByRole("link", { name: /Explore The Grid/ })).toHaveAttribute("href", "/projects/the-grid/");
 });
 
 test("navigation and project content survive JavaScript being disabled", async ({ browser }) => {

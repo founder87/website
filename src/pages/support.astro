@@ -3,17 +3,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { settings } from "../data/site";
 const contactAddress = settings.contactEmail || "contact@solivantstudios.com";
 ---
-<BaseLayout title="Player Support" description="Official player support, technical troubleshooting, and bug reporting for Solivant Studios games on iOS and Steam.">
+<BaseLayout title="Player Support" description="Official player support, technical troubleshooting, and bug reporting for The Grid and Solivant Studios games on iOS, Android, and Steam.">
   <header class="container page-header">
     <p class="eyebrow">Solivant Studios · Support</p>
     <h1>Player Support</h1>
-    <p class="lede">Technical assistance, bug reporting, and account help for Solivant Studios games across iOS and Steam.</p>
+    <p class="lede">Technical assistance, bug reporting, save sync help, and purchase support for The Grid and Solivant Studios games across iOS, Android, and Steam.</p>
   </header>
   <div class="container legal-layout section-bottom">
     <aside class="legal-sidebar" aria-label="Support overview and navigation">
       <div class="legal-summary">
         <p class="eyebrow">Direct Support</p>
-        <p class="small">Email <a href={"mailto:" + encodeURIComponent(contactAddress)}>{contactAddress}</a> with your platform, device specs, and build version.</p>
+        <p class="small">Email <a href={"mailto:" + encodeURIComponent(contactAddress)}>{contactAddress}</a> with your game title, platform, device model, and build version.</p>
       </div>
       <nav class="legal-toc" aria-label="Sections">
         <p class="eyebrow">Sections</p>
@@ -28,24 +28,27 @@ const contactAddress = settings.contactEmail || "contact@solivantstudios.com";
     <div class="prose">
     <section aria-labelledby="support-direct">
       <h2 id="support-direct">1. Contact Technical Support</h2>
-      <p>For technical issues, bug reports, or gameplay assistance with <strong>Byzantium</strong> or any Solivant Studios title, email our support team directly at <a class="text-link contact-email" href={"mailto:" + encodeURIComponent(contactAddress)}>{contactAddress}</a>.</p>
+      <p>For technical issues, bug reports, or gameplay assistance with <strong>The Grid</strong> or any Solivant Studios title, email our support team directly at <a class="text-link contact-email" href={"mailto:" + encodeURIComponent(contactAddress)}>{contactAddress}</a>.</p>
       <p>To help us diagnose and resolve your issue quickly, please include:</p>
-      <p><strong>Game Title &amp; Version:</strong> e.g., Byzantium (and the build or version number shown in settings).<br />
-      <strong>Platform:</strong> iOS / iPadOS, macOS, or Windows PC (Steam).<br />
-      <strong>Device &amp; Hardware:</strong> Your iPhone/iPad model or PC CPU, GPU, and RAM specifications, along with your OS version.<br />
+      <p><strong>Game Title &amp; Version:</strong> e.g., The Grid (version and build number shown in Settings → About).<br />
+      <strong>Platform:</strong> iOS / iPadOS, Android (Google Play), macOS, or Windows / Linux PC (Steam).<br />
+      <strong>Device &amp; Hardware:</strong> Your iPhone, iPad, Android device, or PC CPU/GPU specifications, along with your OS version.<br />
       <strong>Description:</strong> What happened, and the steps that led up to the issue.</p>
     </section>
 
     <section aria-labelledby="support-troubleshooting">
       <h2 id="support-troubleshooting">2. Common Troubleshooting</h2>
-      <p><strong>iOS &amp; iPadOS (Apple App Store):</strong> Ensure your device is updated to the latest version of iOS or iPadOS and that you have installed the latest game update from the App Store. If the game fails to launch after an update, restart your device to clear temporary system memory. Your local saves and iCloud data are preserved when updating.</p>
+      <p><strong>iOS &amp; iPadOS (Apple App Store):</strong> Ensure your device is updated to the latest version of iOS or iPadOS and that you have installed the latest update from the App Store. For iCloud save sync between iPhone and iPad, sign in to the same Apple Account on both devices with iCloud enabled for <em>The Grid</em> in iOS Settings. If two offline devices diverge, <em>The Grid</em> prompts you to choose which save to keep and retains the other copy locally under <em>Earlier saved games</em>. Optional weapon packs download on demand via Apple’s servers and require an active internet connection and free device storage the first time you equip them.</p>
+      <p><strong>Restoring Purchases:</strong> If you reinstalled the game or moved to a new device, open <em>Store</em> or <em>Settings</em> in-game and tap <strong>Restore Purchases</strong> while signed in to the same Apple Account or Google Play account used for the original purchase.</p>
+      <p><strong>Android (Google Play):</strong> Make sure Google Play Services is up to date and that you are signed in to the Google account associated with your library and purchases.</p>
       <p><strong>PC &amp; macOS (Steam):</strong> If you experience missing assets or startup crashes on Steam, right-click the game in your Steam Library, select <em>Properties → Installed Files</em>, and click <em>Verify integrity of game files</em>. Ensure your graphics drivers are up to date.</p>
     </section>
 
     <section aria-labelledby="support-billing">
       <h2 id="support-billing">3. Purchases, Billing &amp; Refunds</h2>
-      <p>All transactions are processed directly by the digital storefront where you purchased the game. Solivant Studios does not have access to your billing account or payment method.</p>
-      <p><strong>Apple App Store Purchases:</strong> Manage purchases, subscriptions, or request a refund through Apple at <a href="https://reportaproblem.apple.com/" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
+      <p>All transactions are processed directly by the digital storefront where you purchased the game or in-app item. Solivant Studios does not have access to your billing account or payment method.</p>
+      <p><strong>Apple App Store Purchases:</strong> Manage purchases or request a refund through Apple at <a href="https://reportaproblem.apple.com/" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
+      <p><strong>Google Play Purchases:</strong> Manage purchases or request a refund through Google at <a href="https://support.google.com/googleplay/workflow/9813244" rel="noopener noreferrer">Google Play Support</a>.</p>
       <p><strong>Steam Purchases:</strong> Manage purchases or request a Steam refund through Valve at <a href="https://help.steampowered.com/" rel="noopener noreferrer">help.steampowered.com</a>.</p>
     </section>
 

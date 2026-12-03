@@ -13,7 +13,7 @@ const htmlFiles = files.filter(file => extname(file) === ".html");
 const inlineScripts = new Set();
 const decode = text => text.replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&amp;", "&");
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)].map(match => [match[1].toLowerCase(), decode(match[2])]));
-const required = ["index.html", "projects/byzantium/index.html", "contact/index.html", "privacy/index.html", "terms/index.html", "support/index.html", "404.html", "robots.txt", "sitemap.xml", ".well-known/security.txt", "favicon.ico", "fonts/cinzel-latin-400.woff2", "brand/logo-gold.webp", "brand/favicon-gold.png", "brand/icon-512.png", "brand/social.png", "brand/social-byzantium.png"];
+const required = ["index.html", "projects/the-grid/index.html", "contact/index.html", "privacy/index.html", "terms/index.html", "support/index.html", "404.html", "robots.txt", "sitemap.xml", ".well-known/security.txt", "favicon.ico", "fonts/cinzel-latin-400.woff2", "brand/logo-gold.svg", "brand/mark-gold.svg", "brand/logo-gold.webp", "brand/favicon-gold.png", "brand/icon-512.png", "brand/social.png", "brand/social-the-grid.png"];
 for (const file of required) assert.ok(files.includes(resolve(root, file)), "Missing route: " + file);
 
 for (const file of files) {
@@ -88,7 +88,7 @@ if (home.includes('content="noindex, nofollow"')) {
 }
 const contact = await readFile(resolve(root, "contact/index.html"), "utf8");
 assert.ok(!contact.includes("<form") && !contact.includes('type="submit"'), "Contact page must not render a form");
-assert.ok(contact.includes('href="/support/"') && contact.includes('href="/projects/byzantium/"'), "Contact page must link to support and Byzantium");
+assert.ok(contact.includes('href="/support/"') && contact.includes('href="/projects/the-grid/"'), "Contact page must link to support and The Grid");
 const bytes = (await Promise.all(files.filter(f => /\.(js|css)$/.test(f)).map(f => stat(f)))).reduce((sum, s) => sum + s.size, 0) + [...inlineScripts].reduce((sum, script) => sum + Buffer.byteLength(script), 0);
 assert.ok(bytes < 100_000, "Static site JS/CSS budget exceeded: " + bytes);
 console.log("Verified " + htmlFiles.length + " HTML pages: routes, local assets, SEO, CSP, contact states, and " + Math.ceil(bytes / 1024) + " KB JS/CSS.");

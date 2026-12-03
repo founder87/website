@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # npm dependencies. Minor and patch updates are grouped into one PR;
+  # major updates are not in any group, so each gets its own PR.
+  # target-branch is omitted: Dependabot then uses the default branch.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions used in .github/workflows (pinned by commit SHA with a
+  # version comment). All action updates are grouped into one PR.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

@@ -33,6 +33,7 @@ const structuredData = schema
     <meta name="robots" content={noindex || !settings.indexable ? "noindex, nofollow" : "index, follow"} />
     <link rel="canonical" href={canonical} />
     <link rel="preload" href="/fonts/cinzel-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/brand/mark-gold.svg" />
     <link rel="icon" type="image/png" sizes="256x256" href="/brand/favicon-gold.png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -42,7 +43,7 @@ const structuredData = schema
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content={image === "/brand/social.png" ? "Solivant Studios Sun Moth logo in burnished gold and ivory on obsidian." : image === "/brand/social-byzantium.png" ? "Byzantium, an initial release in development by Solivant Studios." : title} />
+    <meta property="og:image:alt" content={image === "/brand/social.png" ? "Solivant Studios Sun Moth logo in burnished gold and ivory on obsidian." : image === "/brand/social-the-grid.png" ? "The Grid, a hex-fortress tower defense and roguelite coming soon from Solivant Studios." : title} />
     <meta name="twitter:card" content="summary_large_image" />
     {xHandle && <meta name="twitter:site" content={"@" + xHandle} />}
     <meta name="twitter:title" content={pageTitle} />
@@ -61,8 +62,9 @@ const structuredData = schema
       if (gaId) {
         const w = window as Window & { dataLayer?: unknown[] };
         w.dataLayer = w.dataLayer || [];
-        function gtag(...args: unknown[]) {
-          w.dataLayer!.push(args);
+        // Google's tag only processes the `arguments` object, not a real Array.
+        function gtag(..._args: unknown[]) {
+          w.dataLayer!.push(arguments);
         }
         gtag("js", new Date());
         const isGtm = gaId.startsWith("GTM-");

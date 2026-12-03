@@ -71,8 +71,52 @@ const cubeCells = [
   { cx: 400, cy: 370, tier: "inner" },
   { cx: 400, cy: 250, tier: "core" },
 ] as const;
+const innerBastionCells = combCells.filter(cell => cell.tier === "inner");
 ---
-{slug === "byzantium" && (
+{slug === "the-grid" && (
+  <div class="project-art" aria-hidden="true">
+    <svg class="project-art__svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="250" r="214" stroke="#6bcce8" stroke-opacity="0.13" stroke-width="1" />
+      <circle cx="400" cy="250" r="154" stroke="#6bcce8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 8" />
+      <line x1="60" y1="250" x2="740" y2="250" stroke="#6bcce8" stroke-opacity="0.12" stroke-width="1" />
+      {combCells.filter(cell => cell.tier === "outer" || cell.tier === "mid").map(cell => (
+        <polygon
+          points={hex(cell.cx, cell.cy, 52)}
+          stroke="#6bcce8"
+          stroke-opacity={cell.tier === "mid" ? "0.22" : "0.09"}
+          stroke-width="1"
+          fill="#5ec8e5"
+          fill-opacity={cell.tier === "mid" ? "0.025" : "0"}
+        />
+      ))}
+      {innerBastionCells.map(cell => (
+        <g>
+          <line x1="400" y1="250" x2={cell.cx} y2={cell.cy} stroke="#d8a650" stroke-opacity="0.34" stroke-width="1.15" />
+          <polygon
+            points={hex(cell.cx, cell.cy, 52)}
+            stroke="#7ce0f5"
+            stroke-opacity="0.58"
+            stroke-width="1.35"
+            fill="#5ec8e5"
+            fill-opacity="0.065"
+          />
+          <polygon
+            points={hex(cell.cx, cell.cy, 33)}
+            stroke="#7ce0f5"
+            stroke-opacity="0.28"
+            stroke-width="0.9"
+          />
+          <circle cx={cell.cx} cy={cell.cy} r="3.2" fill="#e8bc6a" fill-opacity="0.82" />
+        </g>
+      ))}
+      <polygon points={hex(400, 250, 52)} stroke="#e8bc6a" stroke-opacity="0.92" stroke-width="2" fill="#d8a650" fill-opacity="0.14" />
+      <polygon points={hex(400, 250, 35)} stroke="#8ce6fa" stroke-opacity="0.65" stroke-width="1.2" fill="#5ec8e5" fill-opacity="0.07" />
+      <polygon points={hex(400, 250, 18)} stroke="#f0d5a3" stroke-opacity="0.88" stroke-width="1.35" fill="#d8a650" fill-opacity="0.24" />
+      <circle cx="400" cy="250" r="4.5" fill="#f3efe6" fill-opacity="0.92" />
+    </svg>
+  </div>
+)}
+{slug === "bastion" && (
   <div class="project-art" aria-hidden="true">
     <svg class="project-art__svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="60" y1="250" x2="740" y2="250" stroke="currentColor" stroke-opacity="0.28" stroke-width="1" />
@@ -83,22 +127,6 @@ const cubeCells = [
       <rect x="305" y="155" width="190" height="190" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" />
       <rect x="305" y="155" width="190" height="190" transform="rotate(45 400 250)" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" />
       <circle cx="400" cy="250" r="24" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" fill="currentColor" fill-opacity="0.1" />
-    </svg>
-  </div>
-)}
-{slug === "hexagonal" && (
-  <div class="project-art" aria-hidden="true">
-    <svg class="project-art__svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {combCells.map(cell => (
-        <polygon
-          points={hex(cell.cx, cell.cy, 52)}
-          stroke="currentColor"
-          stroke-opacity={cell.tier === "core" ? "0.75" : cell.tier === "inner" ? "0.42" : cell.tier === "mid" ? "0.22" : "0.1"}
-          stroke-width={cell.tier === "core" ? "1.75" : "1"}
-          fill="currentColor"
-          fill-opacity={cell.tier === "core" ? "0.12" : cell.tier === "inner" ? "0.05" : "0"}
-        />
-      ))}
     </svg>
   </div>
 )}

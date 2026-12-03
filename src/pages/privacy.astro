@@ -3,24 +3,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { settings } from "../data/site";
 const contactAddress = settings.contactEmail || "contact@solivantstudios.com";
 ---
-<BaseLayout title="Privacy Policy" description="Privacy Policy for Solivant Studios games, mobile and desktop applications (iOS and Steam), and website.">
+<BaseLayout title="Privacy Policy" description="Privacy Policy for Solivant Studios games, mobile and desktop applications (iOS, Android and Steam), and website.">
   <header class="container page-header">
     <p class="eyebrow">Solivant Studios · Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="lede">How Solivant Studios handles information across our games (iOS App Store and Steam) and this website.</p>
-    <p class="small muted">Effective Date: November 8, 2026</p>
+    <p class="lede">How Solivant Studios handles information across our games (Apple App Store, Google Play and Steam) and this website.</p>
+    <p class="small muted">Effective Date: December 2, 2026</p>
   </header>
   <div class="container legal-layout section-bottom">
     <aside class="legal-sidebar" aria-label="Privacy Policy overview and navigation">
       <div class="legal-summary">
         <p class="eyebrow">At a Glance</p>
-        <p class="small">Our games do not harvest personal data, embed third-party ad SDKs, or track you across apps. Saves stay on your device or sync via Apple iCloud / Steam Cloud.</p>
+        <p class="small">Our games do not harvest personal data, use advertising identifiers (IDFA), or track you across apps. Optional, player-initiated rewarded ads on mobile use contextual (non-personalized) Google AdMob ads only, with no forced ads and no ads on Steam. Crash reports and anonymous play statistics can be turned off in Settings. Saves stay on your device or sync via Apple iCloud / CloudKit or Steam Cloud.</p>
       </div>
       <nav class="legal-toc" aria-label="Sections">
         <p class="eyebrow">Sections</p>
         <ul>
           <li><a href="#privacy-scope">1. Scope</a></li>
-          <li><a href="#privacy-games">2. Games (iOS &amp; Steam)</a></li>
+          <li><a href="#privacy-games">2. Games (iOS, Android &amp; Steam)</a></li>
           <li><a href="#privacy-visiting">3. Visiting the Website</a></li>
           <li><a href="#privacy-contact">4. Support &amp; Correspondence</a></li>
           <li><a href="#privacy-children">5. Children’s Privacy</a></li>
@@ -32,15 +32,20 @@ const contactAddress = settings.contactEmail || "contact@solivantstudios.com";
     <div class="prose">
     <section aria-labelledby="privacy-scope">
       <h2 id="privacy-scope">1. Scope</h2>
-      <p>This Privacy Policy applies to all video games and software applications published by Solivant Studios, including <strong>Byzantium</strong> and upcoming releases on Apple platforms (iOS, iPadOS, macOS) and PC (Steam), as well as the Solivant Studios website at <code>solivantstudios.com</code>.</p>
+      <p>This Privacy Policy applies to all video games and software applications published by Solivant Studios, including <strong>The Grid</strong> and upcoming releases on Apple platforms (iOS, iPadOS, macOS), Android (Google Play) and PC (Steam), as well as the Solivant Studios website at <code>solivantstudios.com</code>.</p>
     </section>
 
     <section aria-labelledby="privacy-games">
-      <h2 id="privacy-games">2. Information in Our Games (iOS &amp; Steam)</h2>
-      <p><strong>No Personal Data Harvesting or Cross-App Tracking:</strong> Our games do not collect, store, or sell your personal identity, contacts, precise geographic location, photos, microphone or camera input, or advertising identifiers (such as Apple’s IDFA). We do not embed third-party behavioral advertising SDKs or track you across third-party apps and websites.</p>
-      <p><strong>Save Data &amp; Cloud Synchronization:</strong> Gameplay progress, preferences, and world saves are stored locally on your device. Where enabled on your platform, save data may be synchronized through your platform provider’s native cloud service, such as <strong>Apple iCloud / Game Center</strong> on iOS and macOS, or <strong>Steam Cloud</strong> on Steam, under the privacy policy of Apple Inc. or Valve Corporation.</p>
-      <p><strong>Crash Reports &amp; Technical Diagnostics:</strong> If an application crashes or encounters a critical error, anonymized diagnostic logs (such as device model, operating system version, and crash stack traces) may be made available to us through Apple App Store Connect / TestFlight or Steamworks. We use this technical information solely to fix bugs, improve frame pacing, and maintain hardware compatibility.</p>
-      <p><strong>Purchases &amp; Billing:</strong> All game purchases, in-app transactions, and refund requests are processed directly by the storefront provider (<strong>Apple App Store</strong> or <strong>Steam</strong>). Solivant Studios never receives, processes, or stores your credit card number or billing credentials.</p>
+      <h2 id="privacy-games">2. Information in Our Games (iOS, Android &amp; Steam)</h2>
+      <p><strong>No Personal Data Harvesting or Cross-App Tracking:</strong> Our games do not ask for your name, email address, contacts, precise geographic location, microphone, or camera input, and do not access Apple’s Advertising Identifier (IDFA) or track you across third-party apps and websites.</p>
+      <p><strong>Optional Rewarded Advertising (Mobile Only):</strong> On iOS and Android, <strong>The Grid</strong> may offer strictly optional, player-initiated rewarded video ads (such as daily bonus gems or optional speed-ups) delivered through <strong>Google AdMob</strong>. There are no forced interstitials, no banner ads, and no ads on Steam or after unlocking the Ad-Free Pass / Supporter Pack. All mobile ad requests are configured for <strong>non-personalized, contextual advertising only</strong> (<code>npa=1</code>) with zero IDFA collection and zero cross-app tracking. To deliver, cap, and prevent fraud on optional ads, Google’s AdMob SDK may process technical device signals (such as IP address, device model, OS version, approximate location derived from IP, and ad-interaction / diagnostic metrics). In the European Economic Area, the United Kingdom, and Switzerland, Google’s User Messaging Platform (UMP) asks for your consent before loading an optional ad where required by law.</p>
+      <p><strong>Save Data, Cloud Synchronization &amp; On-Demand Downloads:</strong> Gameplay progress, preferences, purchase records, and world saves are stored locally on your device. Where enabled on your platform, save data may be synchronized through your platform provider’s native cloud service (including <strong>Apple iCloud (CloudKit and Key-Value Storage)</strong> on iOS, iPadOS, and macOS, or <strong>Steam Cloud</strong> on Steam) under the privacy policy of Apple Inc. or Valve Corporation. On iOS, when iCloud is on, a copy of your save is kept in your own private iCloud account so it follows you between your iPhone and iPad; Solivant Studios cannot read it. Optional cosmetic weapon packs on iOS are downloaded directly from Apple through Apple’s On-Demand Resources service.</p>
+      <p><strong>Photo Library Access (Write-Only, iOS):</strong> If you choose to save a fortress share card or gameplay replay clip to your device, iOS requests add-only permission to write that image or video to your Photos library. Our games never read, scan, or access your existing photos.</p>
+      <p><strong>Leaderboards &amp; Achievements:</strong> If you are signed in to Apple Game Center (on iOS, iPadOS, or macOS) or Steam, the game sends your leaderboard scores (such as Gauntlet and Weekly Challenge waves) and unlocked achievements to that platform service under your Game Center or Steam profile name, governed by Apple’s or Valve’s privacy policy. When signed out, nothing is sent.</p>
+      <p><strong>Crash Reports &amp; Technical Diagnostics:</strong> On iPhone, iPad and Android, our games use Google’s Firebase Crashlytics. If a game crashes, or meets a problem it can recover from (for example, a saved game that could not be read or a purchase that could not be recorded), it sends a report containing the device model, operating system version, game version, memory and storage state, device language and region, the technical trace of the error, and the game’s recent steps and state (such as mode, level, wave, speed, and graphics setting, never what item was purchased). Reports are tied to a randomly generated installation identifier, not to your name, email address, or any account. You can turn crash reports off at any time in the game’s Settings. Separately, if you have chosen on your device to share diagnostics with developers, anonymized diagnostic logs may be made available to us through Apple App Store Connect / TestFlight, Google Play Console, or Steamworks. Our Steam releases do not include Firebase. We use this technical information solely to fix bugs, improve frame pacing, and maintain hardware compatibility.</p>
+      <p><strong>Anonymous Play Statistics:</strong> On iPhone, iPad and Android, our games use Google Analytics for Firebase to record a fixed list of gameplay events: app startup timing and graphics calibration; tutorial steps; runs started and ended (mode, level, wave, outcome, duration, frame-time pacing, thermal state, and adaptive effects); leaving an Arcade draft before Wave 1; key waves and level gates cleared for the first time (attempts, weapons, and relics fielded); Ultra boss encounters; weapons, items, and first Hex Grid step; in-game gem spending by category and shortage prompts; research milestones and job starts; game speed use; first visits to main screens; opening the Store, trying on cosmetics, and checkout starts, restores, cancellations, or errors (never which item was bought or its price); and performance trouble. With these events go broad ranges of time/days played, furthest level, in-game language, save origin, graphics setting, and whether any purchase has ever been made on this installation (yes or no only). Google adds standard app-lifecycle events (first open, session duration, app updates) with device model, OS version, app version, language, an approximate region derived from the connection (never precise location), and a randomly generated installation identifier that resets when you turn statistics off or reinstall. We do not use advertising identifiers or ad personalization for analytics, and we do not sell this data. You can turn play statistics off at any time in Settings. In the EEA, the UK, and Switzerland, play statistics stay off unless you choose to turn them on. Our Steam releases do not collect play statistics.</p>
+      <p><strong>Who Processes This Information:</strong> Crash reports, anonymous play statistics, and (on mobile, only when you choose to watch an optional rewarded ad) contextual rewarded ads are processed by Google LLC through Firebase, Google AdMob, and Google User Messaging Platform under <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase’s privacy and security terms</a> and <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google’s privacy policy</a>. As with any internet service, Google’s servers receive your device’s IP address when handling requests; Solivant Studios does not receive or store it.</p>
+      <p><strong>Purchases &amp; Billing:</strong> All game purchases, in-app transactions, and refund requests are processed directly by the storefront provider (<strong>Apple App Store</strong>, <strong>Google Play</strong>, or <strong>Steam</strong>). Solivant Studios never receives, processes, or stores your credit card number or billing credentials.</p>
     </section>
 
     <section aria-labelledby="privacy-visiting">
@@ -60,18 +65,19 @@ const contactAddress = settings.contactEmail || "contact@solivantstudios.com";
 
     <section aria-labelledby="privacy-children">
       <h2 id="privacy-children">5. Children’s Privacy</h2>
-      <p>Solivant Studios does not knowingly collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction). If you believe a child has submitted personal information to us via email, please contact us so we can delete it promptly.</p>
+      <p>Our games are made for a general audience. Solivant Studios does not knowingly collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction). If you believe a child has submitted personal information to us via email, please contact us so we can delete it promptly.</p>
     </section>
 
     <section aria-labelledby="privacy-rights">
       <h2 id="privacy-rights">6. Data Retention, Deletion &amp; Your Rights</h2>
-      <p>You can delete all local game data at any time by uninstalling the game from your device, and you can manage or delete cloud save data directly through your Apple iCloud or Steam account settings.</p>
+      <p>You can delete all local game data at any time by uninstalling the game from your device, and you can manage or delete cloud save data directly through your Apple iCloud or Steam account settings. Where a game offers <strong>Reset progress</strong> in its settings, it erases your game progress but keeps your settings and purchases. With iCloud on, the reset also applies to the copy in iCloud and to your other devices.</p>
+      <p>You can stop crash reports and play statistics at any time in the game’s Settings. Google keeps crash reports for 90 days. Event-level play statistics are kept for no longer than 14 months, after which only aggregated totals remain. Because this information is not linked to your name, email address, or an account, we cannot identify which records came from a particular person; uninstalling the game resets the random identifiers.</p>
       <p>Depending on your jurisdiction (including the EEA, UK, and California), you may have the right to request access to, correction of, or deletion of any personal information you have provided to us (such as support emails). To exercise these rights or ask questions about this Privacy Policy, contact Solivant Studios at <a href={"mailto:" + encodeURIComponent(contactAddress)}>{contactAddress}</a>.</p>
     </section>
 
     <section aria-labelledby="privacy-links">
       <h2 id="privacy-links">7. External Links</h2>
-      <p>Storefront pages (such as the Apple App Store and Steam), trailers, and other external websites are governed by their own privacy policies. External videos are linked rather than automatically embedded, so third-party video platforms do not load until you choose to visit them.</p>
+      <p>Storefront pages (such as the Apple App Store, Google Play, and Steam), trailers, and other external websites are governed by their own privacy policies. External videos are linked rather than automatically embedded, so third-party video platforms do not load until you choose to visit them.</p>
     </section>
     </div>
   </div>
