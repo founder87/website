@@ -18,11 +18,11 @@
     "brand:export": "node scripts/export-brand.mjs"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@playwright/test": "^1.64.0",
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^22.0.0",
-    "astro": "^7.3.8",
-    "sharp": "^0.35.5",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   },
   "engines": {
