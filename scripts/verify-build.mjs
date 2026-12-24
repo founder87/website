@@ -9,7 +9,14 @@ async function walk(dir) {
   return (await Promise.all(entries.map(e => e.isDirectory() ? walk(resolve(dir, e.name)) : resolve(dir, e.name)))).flat();
 }
 const files = await walk(root);
-const htmlFiles = files.filter(file => extname(file) === ".html");
+// Google Search Console ownership files are one line of plain text, not site pages.
+// Require their exact expected content, then leave them out of the page checks below.
+const isGoogleVerification = file => /^google[0-9a-z]+\.html$/.test(relative(root, file));
+for (const file of files.filter(isGoogleVerification)) {
+  const name = relative(root, file);
+  assert.equal((await readFile(file, "utf8")).trim(), "google-site-verification: " + name, name + ": unexpected verification content");
+}
+const htmlFiles = files.filter(file => extname(file) === ".html" && !isGoogleVerification(file));
 const inlineScripts = new Set();
 const decode = text => text.replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&amp;", "&");
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)].map(match => [match[1].toLowerCase(), decode(match[2])]));
