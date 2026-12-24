@@ -27,12 +27,12 @@ export const projects: Project[] = defineProjects([
     slug: "the-grid", title: "The Grid", workingTitle: false,
     status: "Coming soon", tone: "slate",
     platforms: ["iOS", "iPadOS", "Android", "Steam"],
-    summary: "Construct a modular hexagonal fortress against escalating waves of enemy formations. Built on a custom native Rust engine, The Grid pairs tactical tower defense and roguelite buildcraft across a 100-level Campaign, endless Gauntlet, Weekly Challenges, and Arcade modes.",
-    lede: "Command an expandable hexagonal fortress where every tile placement shapes your firing lanes, defense network, and survival. The Grid blends precision tower defense with roguelite buildcraft across mobile and desktop.",
+    summary: "Defend one fortress at the center of an expanding energy grid. Built on a custom native Rust engine, The Grid pairs 47 weapons and support systems with 52 transformative relics across a 100-level Campaign, 102 Arcade maps, endless Gauntlet, and Weekly Challenges, playable 100% offline.",
+    lede: "Arm 7 weapon slots from 47 weapons and support systems, stack up to 3 of 52 relics per weapon to reshape how they fire, and hold off thousands of enemies in real time across mobile and desktop.",
     description: [
-      "Assemble and fortify modular hex strongholds with seven specialized weapon and utility systems: Cannon, Laser, Missile, Repulsor, Shield, Radar, and Reinforcer. Combine run-defining Relic synergies with permanent Hex Grid meta-progression to evolve your doctrine between engagements.",
-      "Fight through a 100-level Campaign, test your endurance in the endless Gauntlet, compete on seeded Weekly Challenges, or sharpen rapid adaptation in Last Stand and Breach Arcade modes.",
-      "Engineered from the ground up on a custom native Rust engine for crisp frame pacing and responsive play across iPhone, iPad, Android, and Steam.",
+      "Build your fortress doctrine across seven specialized families: Cannon, Laser, Missile, Repulsor, Shield, Radar, and Citadel. Socket up to three relics into each weapon to chain ricochets with webbing, split laser grids, knock back swarms, reflect incoming fire, or link sentient orbs into electric fences, and unlock 6 geometric shapes for your grid and shield from a circle to a star.",
+      "Battle 75+ enemy types and towering bosses across a 100-level Campaign (up to 500 waves per level), build a 9-turret defensive wall in 52 Last Stand challenges, defend winding routes across 50 Breach maps, and compete on global Monday Weekly Challenges and the endless Gauntlet with 60 achievements.",
+      "Engineered from the ground up on a custom native Rust engine for high frame rates even with thousands of active enemies. Play every mode 100% offline in 23 languages, with optional player-initiated rewarded ads and a permanent Ad-Free Pass on mobile, and a complete ad-free, zero-microtransaction edition on Steam.",
     ],
     // Uncomment as channels and storefront pages go live:
     // trailer: { label: "Watch Trailer", href: "https://www.youtube.com/watch?v=..." },
