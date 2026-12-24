@@ -1,4 +1,5 @@
 ---
+import ConsentBanner from "../components/ConsentBanner.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { site, settings } from "../data/site";
@@ -59,42 +60,98 @@ const structuredData = schema
     <SiteHeader />
     <main id="main-content" tabindex="-1"><slot /></main>
     <SiteFooter />
+    {settings.gaMeasurementId && <ConsentBanner />}
     <script>
       const gaId = document.documentElement.dataset.gaId;
-      if (gaId) {
+      const banner = document.getElementById("consent-banner");
+      const settingsButton = document.getElementById("consent-settings");
+      if (gaId && banner && settingsButton) {
+        const storageKey = "analytics-consent";
         const w = window as Window & { dataLayer?: unknown[] };
-        w.dataLayer = w.dataLayer || [];
+        let started = false;
+        let reopened = false;
         // Google's tag only processes the `arguments` object, not a real Array.
         function gtag(..._args: unknown[]) {
-          w.dataLayer!.push(arguments);
+          (w.dataLayer = w.dataLayer || []).push(arguments);
         }
-        gtag("js", new Date());
-        const isGtm = gaId.startsWith("GTM-");
-        if (isGtm) {
-          w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-        } else {
-          gtag("config", gaId);
-        }
-        const script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/" + (isGtm ? "gtm.js?id=" : "gtag/js?id=") + encodeURIComponent(gaId);
-        document.head.appendChild(script);
-        document.addEventListener("click", event => {
-          const link = event.target instanceof Element ? event.target.closest("a") : null;
-          if (!link) return;
-          const href = link.getAttribute("href") || "";
-          const track = link.getAttribute("data-track");
-          const label = (link.textContent || "").trim().replace(/\s+/g, " ").slice(0, 80);
-          if (track) {
-            gtag("event", track, { link_url: href, link_text: label });
-          } else if (href.startsWith("mailto:")) {
-            gtag("event", "contact_email_click", { link_url: href });
-          } else if (href.startsWith("/projects/")) {
-            gtag("event", "project_click", { project_path: href, link_text: label });
-          } else if (/^https?:\/\//i.test(href)) {
-            gtag("event", "outbound_click", { link_url: href, link_text: label });
+        const readChoice = () => {
+          try { return localStorage.getItem(storageKey); } catch { return null; }
+        };
+        const saveChoice = (choice: string) => {
+          try { localStorage.setItem(storageKey, choice); } catch { /* Storage is blocked: ask again next time. */ }
+        };
+        const clearAnalyticsCookies = () => {
+          const host = location.hostname;
+          for (const cookie of document.cookie.split(";")) {
+            const name = cookie.split("=")[0].trim();
+            if (!name.startsWith("_ga")) continue;
+            for (const domain of ["", "; domain=" + host, "; domain=." + host]) {
+              document.cookie = name + "=; path=/; max-age=0" + domain;
+            }
           }
+        };
+        const startAnalytics = () => {
+          if (started) return;
+          started = true;
+          gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+          gtag("js", new Date());
+          const isGtm = gaId.startsWith("GTM-");
+          if (isGtm) {
+            w.dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
+          } else {
+            gtag("config", gaId);
+          }
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/" + (isGtm ? "gtm.js?id=" : "gtag/js?id=") + encodeURIComponent(gaId);
+          document.head.appendChild(script);
+          document.addEventListener("click", event => {
+            const link = event.target instanceof Element ? event.target.closest("a") : null;
+            if (!link) return;
+            const href = link.getAttribute("href") || "";
+            const track = link.getAttribute("data-track");
+            const label = (link.textContent || "").trim().replace(/\s+/g, " ").slice(0, 80);
+            if (track) {
+              gtag("event", track, { link_url: href, link_text: label });
+            } else if (href.startsWith("mailto:")) {
+              gtag("event", "contact_email_click", { link_url: href });
+            } else if (href.startsWith("/projects/")) {
+              gtag("event", "project_click", { project_path: href, link_text: label });
+            } else if (/^https?:\/\//i.test(href)) {
+              gtag("event", "outbound_click", { link_url: href, link_text: label });
+            }
+          });
+        };
+        const closeBanner = () => {
+          banner.hidden = true;
+          if (reopened) settingsButton.focus();
+        };
+        document.getElementById("consent-accept")?.addEventListener("click", () => {
+          saveChoice("granted");
+          closeBanner();
+          startAnalytics();
         });
+        document.getElementById("consent-decline")?.addEventListener("click", () => {
+          saveChoice("denied");
+          closeBanner();
+          if (started) gtag("consent", "update", { analytics_storage: "denied" });
+          clearAnalyticsCookies();
+          // A loaded tag cannot be unloaded, so withdrawing consent reloads the page without it.
+          if (started) location.reload();
+        });
+        settingsButton.hidden = false;
+        settingsButton.addEventListener("click", () => {
+          reopened = true;
+          banner.hidden = false;
+          document.getElementById("consent-decline")?.focus();
+        });
+        const choice = readChoice();
+        if (choice === "granted") {
+          startAnalytics();
+        } else {
+          clearAnalyticsCookies();
+          banner.hidden = choice === "denied";
+        }
       }
     </script>
   </body>

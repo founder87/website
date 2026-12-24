@@ -17,6 +17,7 @@ try {
   const preview = await build({ SITE_INDEXABLE: "true", CONTEXT: "deploy-preview" });
   assert.ok(preview.home.includes('content="noindex, nofollow"'));
   assert.ok(!preview.contact.includes("<form"));
+  assert.ok(!preview.home.includes('id="consent-banner"'));
   console.log("PASS: deploy previews stay noindex.");
   const email = await build({ CONTACT_EMAIL: "studio@example.com" });
   assert.ok(email.contact.includes("mailto:studio%40example.com"));
@@ -27,6 +28,8 @@ try {
   assert.ok(production.home.includes('data-ga-id="GTM-54ZF68NB"'));
   assert.ok(production.home.includes("https://www.googletagmanager.com"));
   assert.ok(production.privacy.includes("Google Tag Manager"));
+  assert.match(production.home, /<section[^>]+id="consent-banner"[^>]+hidden/);
+  assert.ok(production.home.includes('id="consent-settings"'));
   console.log("PASS: production GTM, sitemap, and indexing.");
 } finally {
   await build();

@@ -514,7 +514,15 @@ h1 em, h2 em { font-weight: 400; }
 .social-link__icon { width: 1rem; height: 1rem; flex-shrink: 0; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; align-items: center; padding-block: 1.15rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .7rem; }
 .footer-bottom p { margin-right: auto; }
-.footer-bottom a { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; text-decoration: none; }
+.footer-bottom a, .footer-bottom button { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; text-decoration: none; }
+
+.footer-bottom button { padding: 0; border: 0; background: none; color: inherit; }
+
+/* Sticky, not fixed, so it never covers the footer. */
+.consent { position: sticky; bottom: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--gold); }
+.consent-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1rem; }
+.consent p { font-size: .875rem; }
+.consent-actions { display: flex; flex-shrink: 0; gap: .75rem; }
 
 @media (max-width: 64rem) {
   .flagship-spotlight, .project-grid { grid-template-columns: 1fr; }
@@ -531,6 +539,8 @@ h1 em, h2 em { font-weight: 400; }
   .legal-sidebar { position: static; }
 }
 @media (max-width: 42rem) {
+  .consent-inner { flex-direction: column; align-items: stretch; }
+  .consent-actions .button { flex: 1; }
   .site-header__inner { min-height: 5rem; flex-wrap: wrap; gap: 0; padding-block: .65rem; }
   .site-header__brand { flex-basis: 5.25rem; }
   .site-header nav { width: 100%; padding-top: .65rem; }
